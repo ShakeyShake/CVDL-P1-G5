@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-07",
+  "runtime_sources": [
+    {
+      "source": "notebooks/preprocessing_workflow.py",
+      "destination": "runtime/preprocessing_workflow.py",
+      "source_sha256": "054606b566cf4b44ef9df9c119da8800c7132581ad7425b2e5273093ace270e3",
+      "packaged_sha256": "59dc94f3fe559569b1e6c114ecbf77ead93428d8502706cdcab421489dcc2ad4",
+      "adaptation": "Relative package imports only."
+    },
+    {
+      "source": "notebooks/dataset_io.py",
+      "destination": "runtime/dataset_io.py",
+      "source_sha256": "2c5f6b99661104c26fde7cb336d1e91a9dd8648282bd4ce1855e4c09f5b10cb6",
+      "packaged_sha256": "202e7ccd521d184b7981b37684edcaa5184ecaf8ad63fdbc34df0f807ad15b2c",
+      "adaptation": "Relative package imports only."
+    },
+    {
+      "source": "notebooks/automatic_preprocessing.py",
+      "destination": "runtime/automatic_preprocessing.py",
+      "source_sha256": "8e5b6126387887457b8d6066ddfec0345f3327e3d73a209e451aff4682b70af6",
+      "packaged_sha256": "d5235a66546377c8ff4ea221b002ce225d80a1d261c44d63b03f5cb1fe1ede7f",
+      "adaptation": "Relative package imports only."
+    },
+    {
+      "source": "notebooks/automatic_orientation.py",
+      "destination": "runtime/automatic_orientation.py",
+      "source_sha256": "7f415cc344da99556577db0784eb10c2fe2f3d33fdb4849707a5c9825aca5106",
+      "packaged_sha256": "c326d87748bb003fb073f1124b4790e0e194236e874d69ada44efed9796c8a6b",
+      "adaptation": "Relative package imports. Orientation UI helpers omitted and hashed minimal reference provenance used."
+    },
+    {
+      "source": "notebooks/orientation_deep_features.py",
+      "destination": "runtime/orientation_deep_features.py",
+      "source_sha256": "5fc1e9af0778d2462fc4463164670d406e7758c5a98f79ba96323de197b0f03c",
+      "packaged_sha256": "3c113618d165b372ae2766f0dd439d47789b7aa02f29f0aff2aa94b4ecff8924",
+      "adaptation": "Relative package imports only."
+    }
+  ],
+  "original_reference_review_sha256": "d35299a9e5d38dcb5d2f53689043d47409b4a43a739f3e8cb089869e501bc5bf",
+  "packaged_reference_order": "Same sorted original review record order used by the existing checker. Only exclusion-provenance fields retained.",
+  "membership_unchanged": 1399,
+  "held_records": 6,
+  "tests_included": false,
+  "verified_environment": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "torch": "2.15.0+cpu",
+    "ipykernel": "7.4.0"
+  },
+  "verification_summary": {
+    "fixed_real_samples_match_existing_pipeline": 3,
+    "augmented_real_sample_matches_existing_pipeline": 1,
+    "future_file_bytes_without_manifest_checked": true,
+    "sample_export_checked": 3,
+    "default_notebook_cells_checked": 6,
+    "checker_proposal_and_exclusion_parity_checked": true,
+    "full_dataset_export_performed": false,
+    "baseline_model_integration_performed": false,
+    "orientation_acceptance_enabled": false,
+    "relocated_copy_without_original_project_access_passed": true,
+    "relocated_training_augmentation_passed": true,
+    "local_copies_hash_verified": 1399
+  },
+  "local_dataset_copies": 0,
+  "github_upload_includes_dataset_images": false,
+  "local_dataset_root": "data/",
+  "prediction_default_loads_dataset": false,
+  "publication_method": "User-managed upload after local work. No assistant push or repository URL required.",
+  "package_variant": "GitHub sharing copy without dataset photographs",
+  "sharing_copy_source": "handover/ upload allowlist",
+  "dataset_images_required_for_dataset_mode": true,
+  "visual_comparisons": {
+    "preprocessing_views": 5,
+    "augmentation_views": 5,
+    "variations_per_training_image": 2,
+    "example_switch_removed": true,
+    "full_export_disabled": true,
+    "processing_settings_and_runtime_unchanged": true
+  }
+}

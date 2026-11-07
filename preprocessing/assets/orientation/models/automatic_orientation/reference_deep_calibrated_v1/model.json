@@ -1,0 +1,13 @@
+{
+  "feature_version": "resnet18_spatial_fullframe128_v1",
+  "automatic_enabled": false,
+  "minimum_similarity": 2.0,
+  "minimum_margin": 2.0,
+  "references_sha256": "e0f944921ad49d6bf24ebf16c9c3c0d66ddff2aeca3ea321e8cd69577b6e3c37",
+  "reference_count": 1227,
+  "backbone_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "backbone_file": "../pretrained/resnet18-f37072fd.pth",
+  "activation_scope": "Packaged automatic dataset and file/byte routes. Acceptance remains disabled. No saved query turn is applied.",
+  "reference_manifest_file": "reference_provenance.json",
+  "reference_manifest_sha256": "eafae665ba735bc417fb11a9d9472501a580af61f15429b4b2c5e7a132bc65da"
+}
