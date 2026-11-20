@@ -1,0 +1,40 @@
+{
+ "people": 53,
+ "best_method_by_exact": "visibility rules",
+ "results": {
+  "single photo": {
+   "exact": 0.461,
+   "hard-pair-aware": 0.767,
+   "within 1": 0.802,
+   "MAE": 0.919
+  },
+  "best view only": {
+   "exact": 0.377,
+   "hard-pair-aware": 0.717,
+   "within 1": 0.755,
+   "MAE": 1.094
+  },
+  "simple average": {
+   "exact": 0.472,
+   "hard-pair-aware": 0.811,
+   "within 1": 0.83,
+   "MAE": 0.849
+  },
+  "visibility rules": {
+   "exact": 0.509,
+   "hard-pair-aware": 0.83,
+   "within 1": 0.849,
+   "MAE": 0.774
+  }
+ },
+ "visibility_vs_average_P": 0.778,
+ "visibility_vs_single_P": 0.8705,
+ "view_weights": {
+  "RIGHT": 1.081,
+  "FRONT": 1.051,
+  "LEFT": 0.997,
+  "TOP": 0.969,
+  "BACK": 0.901
+ },
+ "note": "53 people; indicative evidence. Person label = most advanced stage seen in any view."
+}

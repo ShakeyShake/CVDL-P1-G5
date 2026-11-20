@@ -1,0 +1,14 @@
+entry,compared with,dNorwood,dNorwood_95CI,P(Norwood better),dF1,dF1_95CI,F1 significantly worse,adopt
+convnext_tiny · soft_all · seed ensemble,convnext_tiny · soft_all · single,0.010997694245227339,-0.001 to +0.023,0.962,0.015751636816649383,-0.013 to +0.043,False,False
+convnext_tiny · soft_corn · single,convnext_tiny · soft_all · single,0.010052357143420024,-0.013 to +0.034,0.8,0.008835934402166597,-0.036 to +0.055,False,False
+convnext_tiny · soft_corn · seed ensemble,convnext_tiny · soft_all · seed ensemble,0.0001661752443487694,-0.027 to +0.027,0.489,-0.00434071046268468,-0.059 to +0.050,False,False
+convnext_tiny · soft_320 · single,convnext_tiny · soft_all · single,0.001923866860817023,-0.017 to +0.020,0.578,0.008178368765578934,-0.029 to +0.043,False,False
+convnext_tiny · soft_320 · seed ensemble,convnext_tiny · soft_all · seed ensemble,-0.014006752887471694,-0.038 to +0.010,0.14,-0.025926213183514464,-0.075 to +0.023,False,False
+deit_small · soft_all · seed ensemble,deit_small · soft_all · single,0.012725707793527496,-0.000 to +0.026,0.973,0.024909803326918323,-0.006 to +0.057,False,False
+deit_small · soft_corn · single,deit_small · soft_all · single,0.01098945175714488,-0.016 to +0.037,0.801,0.0036597295063754433,-0.045 to +0.048,False,False
+deit_small · soft_corn · seed ensemble,deit_small · soft_all · seed ensemble,0.0034428792883081085,-0.035 to +0.040,0.569,-0.014131629229844588,-0.086 to +0.056,False,False
+deit_small · soft_320 · single,deit_small · soft_all · single,-0.007328647763968354,-0.031 to +0.014,0.282,-0.010810338067328817,-0.055 to +0.027,False,False
+deit_small · soft_320 · seed ensemble,deit_small · soft_all · seed ensemble,0.008890854060559037,-0.022 to +0.041,0.708,0.005751887898288253,-0.056 to +0.072,False,False
+ConvNeXt + DeiT · soft_all · ensemble,convnext_tiny · soft_all · single,0.01453525414064232,-0.006 to +0.036,0.925,0.02901988420733709,-0.012 to +0.071,False,False
+ConvNeXt + DeiT · soft_corn · ensemble,ConvNeXt + DeiT · soft_all · ensemble,0.0029910425762648247,-0.026 to +0.031,0.589,-0.003214028393777144,-0.056 to +0.050,False,False
+ConvNeXt + DeiT · soft_320 · ensemble,ConvNeXt + DeiT · soft_all · ensemble,0.0009374974304464176,-0.028 to +0.028,0.528,0.0020295290094291727,-0.052 to +0.052,False,False

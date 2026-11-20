@@ -1,0 +1,17 @@
+{
+ "tag": "probe_dinov2_vits14",
+ "model": "probe_dinov2_vits14",
+ "family": "Frozen",
+ "description": "frozen dinov2_vits14 + logistic regression (C=0.003, chosen on val)",
+ "lr": null,
+ "seed": 0,
+ "val": {
+  "macro_f1": 0.45446415165165166,
+  "acc": 0.49282296650717705,
+  "mae": 1.1004784688995215,
+  "within1": 0.7464114832535885,
+  "qwk": 0.7033631595186671
+ },
+ "history": [],
+ "C": 0.003
+}

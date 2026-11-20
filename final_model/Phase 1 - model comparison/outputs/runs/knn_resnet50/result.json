@@ -1,0 +1,17 @@
+{
+ "tag": "knn_resnet50",
+ "model": "knn_resnet50",
+ "family": "Frozen",
+ "description": "frozen resnet50 + k-NN (k=30, chosen on val)",
+ "lr": null,
+ "seed": 0,
+ "val": {
+  "macro_f1": 0.4080426766341967,
+  "acc": 0.4880382775119617,
+  "mae": 1.3492822966507176,
+  "within1": 0.7177033492822966,
+  "qwk": 0.5730159533692996
+ },
+ "history": [],
+ "k": 30
+}

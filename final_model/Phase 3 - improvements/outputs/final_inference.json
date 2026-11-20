@@ -1,0 +1,49 @@
+{
+ "stage_order": [
+  "1",
+  "2",
+  "3",
+  "3 vertex",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "preprocessing": "handover fixed: EXIF + RGB, fit-and-pad, 224 px, ImageNet mean/std",
+ "local": {
+  "runs": [
+   "convnext_tiny_lr0.0003_s42_soft_all"
+  ],
+  "combine": "single model",
+  "temperature": 1.8974352216123116,
+  "threshold_90%": 0.9473274197814584,
+  "threshold_80%": 0.8379207891336082
+ },
+ "cloud": {
+  "runs": [
+   "convnext_tiny_lr0.0003_s42_soft_all",
+   "convnext_tiny_lr0.0003_s43_soft_all",
+   "convnext_tiny_lr0.0003_s44_soft_all",
+   "deit_small_lr0.0001_s42_soft_all",
+   "deit_small_lr0.0001_s43_soft_all",
+   "deit_small_lr0.0001_s44_soft_all"
+  ],
+  "combine": "mean of temperature-scaled softmax probabilities",
+  "temperature": 1.592050474521801,
+  "threshold_90%": 0.9155185555903761,
+  "threshold_80%": 0.8098676914581663
+ },
+ "range_rule": "LAC: divide scores by the temperature, softmax (average over models), include every stage with probability >= 1 - threshold, fill gaps to a range",
+ "default_coverage_target": "80% (to confirm; 90% also stored)",
+ "multi_photo_fusion": {
+  "best_method": "visibility rules",
+  "view_weights": {
+   "RIGHT": 1.081,
+   "FRONT": 1.051,
+   "LEFT": 0.997,
+   "TOP": 0.969,
+   "BACK": 0.901
+  }
+ },
+ "orientation": "EXIF correction + user rotate button before prediction (Option A)"
+}
