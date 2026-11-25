@@ -1,0 +1,7 @@
+image_id,relative_path,input_stage,view,input_status,status,preparation_hold_reason
+M1_D01-0035,M1_D01/images/Male/3/mask_top_3.png,4,TOP,ACCEPT,REVIEW,User-held scalar mask record
+M1_D01-0042,M1_D01/images/Male/5/mask_front_5.png,4,FRONT,ACCEPT,REVIEW,User-held scalar mask record
+M1_D01-0043,M1_D01/images/Male/5/mask_top_5.png,4,TOP,ACCEPT,REVIEW,User-held scalar mask record
+M3_D01-0002,M3_D01/files/1/Front.jpg,7,FRONT,ACCEPT,REVIEW,User-held invalid EXIF
+M4-0255,M4/real/M4_000255.jpg,6,OTHER,ACCEPT,REVIEW,User-held OTHER view
+M4-0294,M4/real/M4_000294.jpg,6,OTHER,ACCEPT,REVIEW,User-held OTHER view and invalid EXIF
