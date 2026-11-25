@@ -1,0 +1,96 @@
+{
+ "test_photos": 210,
+ "opened": "2026-11-21T00:50:08",
+ "settings_sha256": "e7375fd691308e2eff7c5f2eefb95d43d1e12c6baf0a349e36d77c4dc6f51168",
+ "model_level": {
+  "final LOCAL (ConvNeXt-Tiny, soft labels, seed 42)": {
+   "macro_F1": 0.488,
+   "macro_F1 95% CI": "0.413\u20130.555",
+   "NorwoodScore": 0.711,
+   "NorwoodScore 95% CI": "0.665\u20130.755",
+   "within_1": 0.91,
+   "QWK": 0.852,
+   "MAE": 0.738
+  },
+  "final CLOUD (ConvNeXt + DeiT ensemble, 6 models)": {
+   "macro_F1": 0.522,
+   "macro_F1 95% CI": "0.446\u20130.589",
+   "NorwoodScore": 0.732,
+   "NorwoodScore 95% CI": "0.686\u20130.773",
+   "within_1": 0.895,
+   "QWK": 0.847,
+   "MAE": 0.724
+  },
+  "baseline: ResNet-18, original labels, seed 42 (team recipe, our pipeline)": {
+   "macro_F1": 0.39,
+   "macro_F1 95% CI": "0.320\u20130.454",
+   "NorwoodScore": 0.614,
+   "NorwoodScore 95% CI": "0.565\u20130.663",
+   "within_1": 0.762,
+   "QWK": 0.724,
+   "MAE": 1.152
+  }
+ },
+ "vs_baseline": [
+  {
+   "system": "final LOCAL (ConvNeXt-Tiny, soft labels, seed 42)",
+   "macro-F1 gain": 0.096,
+   "95% CI": "+0.011 to +0.175",
+   "P(better)": 0.988,
+   "NorwoodScore gain": 0.096,
+   "NW 95% CI": "+0.046 to +0.147",
+   "P(NW better)": 1.0
+  },
+  {
+   "system": "final CLOUD (ConvNeXt + DeiT ensemble, 6 models)",
+   "macro-F1 gain": 0.131,
+   "95% CI": "+0.048 to +0.212",
+   "P(better)": 0.999,
+   "NorwoodScore gain": 0.117,
+   "NW 95% CI": "+0.070 to +0.164",
+   "P(NW better)": 1.0
+  }
+ ],
+ "between_answers": [
+  {
+   "system": "local",
+   "target": "80%",
+   "TEST coverage": 0.81,
+   "95% CI": "0.752\u20130.862",
+   "avg stages": 1.905,
+   "single-stage answers": 0.41,
+   "coverage 3 vertex": 0.667,
+   "coverage 5": 0.684
+  },
+  {
+   "system": "local",
+   "target": "90%",
+   "TEST coverage": 0.943,
+   "95% CI": "0.910\u20130.971",
+   "avg stages": 3.324,
+   "single-stage answers": 0.114,
+   "coverage 3 vertex": 1.0,
+   "coverage 5": 1.0
+  },
+  {
+   "system": "cloud",
+   "target": "80%",
+   "TEST coverage": 0.781,
+   "95% CI": "0.724\u20130.833",
+   "avg stages": 1.871,
+   "single-stage answers": 0.414,
+   "coverage 3 vertex": 0.417,
+   "coverage 5": 0.684
+  },
+  {
+   "system": "cloud",
+   "target": "90%",
+   "TEST coverage": 0.905,
+   "95% CI": "0.862\u20130.943",
+   "avg stages": 2.719,
+   "single-stage answers": 0.181,
+   "coverage 3 vertex": 0.833,
+   "coverage 5": 0.895
+  }
+ ]
+}

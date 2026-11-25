@@ -1,0 +1,12 @@
+icrawler>=0.6.10
+beautifulsoup4
+lxml
+imagehash>=4.3
+open_clip_torch>=2.24
+torch
+pillow
+numpy
+tqdm
+requests
+opencv-python
+openpyxl

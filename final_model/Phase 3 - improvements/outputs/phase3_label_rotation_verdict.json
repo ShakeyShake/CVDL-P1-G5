@@ -1,0 +1,34 @@
+{
+ "convnext_tiny": {
+  "team_labels": {
+   "dF1": 0.002,
+   "CI": "-0.032 to +0.037",
+   "significantly_worse": false
+  },
+  "rotation_training": {
+   "upright_dF1": 0.002,
+   "CI": "-0.040 to +0.044",
+   "significantly_worse_upright": false,
+   "rotated_mean_F1_without": 0.47,
+   "rotated_mean_F1_with": 0.521
+  },
+  "both_together_dF1": -0.012,
+  "best_arm_by_val_F1": "soft_all"
+ },
+ "deit_small": {
+  "team_labels": {
+   "dF1": 0.015,
+   "CI": "-0.020 to +0.054",
+   "significantly_worse": false
+  },
+  "rotation_training": {
+   "upright_dF1": 0.005,
+   "CI": "-0.037 to +0.047",
+   "significantly_worse_upright": false,
+   "rotated_mean_F1_without": 0.455,
+   "rotated_mean_F1_with": 0.522
+  },
+  "both_together_dF1": -0.009,
+  "best_arm_by_val_F1": "soft_all"
+ }
+}

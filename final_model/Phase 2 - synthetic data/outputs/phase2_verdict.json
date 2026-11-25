@@ -1,0 +1,21 @@
+{
+ "convnext_tiny": {
+  "use": "real",
+  "evidence": "synthetic lowered F1 by 0.014"
+ },
+ "deit_small": {
+  "use": "real",
+  "best_synthetic_arm": "syn_topup",
+  "dF1": 0.008,
+  "evidence": "higher but within chance"
+ },
+ "resnet18": {
+  "use": "real",
+  "evidence": "synthetic lowered F1 by 0.024"
+ },
+ "synthetic_only_val_f1": {
+  "convnext_tiny": 0.194,
+  "deit_small": 0.188,
+  "resnet18": 0.177
+ }
+}

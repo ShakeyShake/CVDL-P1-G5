@@ -1,0 +1,7 @@
+{
+ "best_by_NorwoodScore": "ConvNeXt + DeiT \u00b7 soft_corn \u00b7 ensemble",
+ "best_NorwoodScore": 0.776,
+ "best_macro_F1": 0.604,
+ "adopted_changes": [],
+ "rule": "NorwoodScore P(better) >= 0.975 vs soft_all and macro-F1 not significantly worse"
+}
