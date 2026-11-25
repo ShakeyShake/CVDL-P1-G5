@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Model weights and large archives are shared separately, never committed to Git.
+# Area-specific weight rules live in final_model/.gitignore (*.pt, *.pth, *.onnx).
+final_model_weights.zip
+*.zip

@@ -1,0 +1,5 @@
+# DO NOT TOUCH: these two files are SHA-256 verified by the preprocessing package
+# using Windows CRLF line endings. -text stops Git from normalising them to LF,
+# which breaks the manifest and reference-provenance hash checks at load time.
+preprocessing/manifests/split_manifest.csv -text
+preprocessing/assets/orientation/models/automatic_orientation/reference_deep_calibrated_v1/reference_provenance.json -text
