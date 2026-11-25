@@ -1,0 +1,68 @@
+{
+  "note": "First-draft stage descriptions and next-step guidance. Health claims align with the American Academy of Dermatology (AAD) and NHS. Review before public use.",
+  "sources": [
+    { "name": "American Academy of Dermatology — Hair loss: diagnosis and treatment", "url": "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat" },
+    { "name": "NHS — Hair loss", "url": "https://www.nhs.uk/conditions/hair-loss/" }
+  ],
+  "stages": [
+    { "label": "1", "group": "mild", "crown": false, "title": "Stage 1", "desc": "No meaningful recession. The hairline sits in its original position across the forehead and the crown is fully covered. This is the baseline the scale measures from." },
+    { "label": "2", "group": "mild", "crown": false, "title": "Stage 2", "desc": "Slight recession at the temples, forming a mild, mature hairline. The crown is still fully covered. Many men stay at this stage without progressing." },
+    { "label": "3", "group": "moderate", "crown": false, "title": "Stage 3", "desc": "The first clearly balding stage. The temples have receded further into a deeper M or U shape, leaving the corners noticeably bare while the crown is still covered." },
+    { "label": "3 vertex", "group": "moderate", "crown": true, "title": "Stage 3 vertex", "desc": "Recession is mild to moderate at the hairline, but the defining change is thinning at the crown (the vertex). This is a crown-led pattern rather than a hairline-led one." },
+    { "label": "4", "group": "moderate", "crown": true, "title": "Stage 4", "desc": "More pronounced recession at the front and a distinct bald patch at the crown. A band of hair still separates the two thinning areas across the top of the head." },
+    { "label": "5", "group": "advanced", "crown": true, "title": "Stage 5", "desc": "The hairline has receded well back and the crown area has grown. The strip of hair separating the front and crown is narrower and sparser than at stage 4, but the two zones have not yet merged." },
+    { "label": "6", "group": "advanced", "crown": true, "title": "Stage 6", "desc": "The bridge of hair across the top has largely gone, so the receding front and the crown join into one large bald area. Hair mainly remains on the sides and back." },
+    { "label": "7", "group": "advanced", "crown": true, "title": "Stage 7", "desc": "The most advanced stage. Only a horseshoe band of hair remains around the sides and back of the head; the entire top is bare." }
+  ],
+  "ageBrackets": [
+    { "id": "under18", "label": "Under 18" },
+    { "id": "18-25", "label": "18 to 25" },
+    { "id": "26-40", "label": "26 to 40" },
+    { "id": "41-55", "label": "41 to 55" },
+    { "id": "56plus", "label": "56 and over" },
+    { "id": "unknown", "label": "Prefer not to say" }
+  ],
+  "ageNotes": {
+    "under18": "Hair loss under 18 is uncommon and worth checking with a doctor, so this guidance is limited to general care.",
+    "18-25": "Loss that starts early can progress faster, so acting sooner tends to help more.",
+    "26-40": "A common age for male-pattern loss to become noticeable; treatments tend to work best started early.",
+    "41-55": "Progression is often slower at this stage; the focus is usually on holding ground and appearance.",
+    "56plus": "Patterns are usually well established; cosmetic and comfort options are often the priority.",
+    "unknown": "Without an age range this guidance stays general. Sharing an age would let us tailor it more.",
+    "unknownBanner": "You chose not to share your age, so this advice is general rather than tailored to your age group."
+  },
+  "recommendations": {
+    "under18": [
+      { "t": "See a doctor with a parent or guardian", "p": "Hair loss before 18 should be checked by a doctor, who can look for causes other than male-pattern loss." },
+      { "t": "Look after the basics", "p": "Enough sleep, a balanced diet with protein, iron and vitamin D, and managing stress all support healthy hair." },
+      { "t": "Be gentle with your hair", "p": "Avoid very tight hairstyles and harsh heat or chemical styling, which can add stress to the hair." }
+    ],
+    "mild": [
+      { "t": "Keep an eye on it", "p": "Rescan every few months in the same lighting so you can see whether anything is actually changing." },
+      { "t": "Look after the basics", "p": "Sleep, protein, iron and vitamin D through diet, and managing stress all support healthy hair." },
+      { "t": "Be gentle with your hair", "p": "Avoid tight hairstyles and harsh heat or chemical styling." },
+      { "t": "Consider minoxidil early", "p": "If the hairline is clearly moving, an over-the-counter topical can be most effective started early. A pharmacist can advise." }
+    ],
+    "moderate": [
+      { "t": "See a doctor or dermatologist", "p": "A professional can confirm the cause and talk through which treatments suit you." },
+      { "t": "Topical minoxidil", "p": "An over-the-counter option that can slow loss and support regrowth. Results build over several months." },
+      { "t": "Ask about finasteride", "p": "A prescription option to discuss with a doctor, who can weigh the benefits and side effects with you." },
+      { "t": "Protect what you have", "p": "Sleep, protein, iron and vitamin D; avoid tight hairstyles and harsh heat styling." }
+    ],
+    "advanced": [
+      { "t": "See a dermatologist", "p": "Advanced loss is worth a professional assessment to confirm the cause and discuss realistic options." },
+      { "t": "Medical options", "p": "Topical minoxidil and, on prescription, finasteride can still help hold remaining hair. Discuss expectations with a doctor." },
+      { "t": "Consultation and cosmetic options", "p": "A transplant consultation, scalp micropigmentation, or simply shaving can be worth considering at this stage." },
+      { "t": "Protect what you have", "p": "Sleep, protein, iron and vitamin D; avoid tight hairstyles and harsh heat styling." }
+    ]
+  },
+  "funFacts": [
+    "The Hamilton-Norwood scale has been the standard way to describe male-pattern loss since the 1950s.",
+    "By age 50, around half of men show some degree of male-pattern hair loss.",
+    "Hair grows about 1 cm a month, so treatment results take months, not days, to show.",
+    "A healthy scalp sheds 50 to 100 hairs a day, which is completely normal.",
+    "Male-pattern loss is driven mostly by genetics and hormones, not by hats or washing your hair.",
+    "The crown and the hairline can thin at different rates, which is why we look at them separately.",
+    "Two trained people grading the same photo often disagree, which is why we report a range, not just one stage."
+  ]
+}
