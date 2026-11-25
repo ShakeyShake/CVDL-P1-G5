@@ -45,5 +45,7 @@ pip install -r requirements-core.txt
 PYTHONPATH=. python -m pytest tests -q
 ```
 
-The tests resolve the committed run outputs from the repository automatically. Set `CVDL_DATA`
-to point at an alternative root if needed. Current status: 23 passed.
+The tests are self-contained: they read a small bundled fixture set under `tests/fixtures/`
+(the six runs' stored logits and metrics, the Phase 4 coverage/summary tables and an image_id to
+label map), so no other branch is needed. Set `CVDL_DATA` to the full research repo root to run
+them against the originals instead. Current status: 23 passed.

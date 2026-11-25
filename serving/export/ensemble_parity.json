@@ -1,0 +1,4 @@
+{
+ "cloud_fp32_vs_pt_top1_agree": 1.0,
+ "cloud_int8_vs_pt_top1_agree": 0.1042
+}

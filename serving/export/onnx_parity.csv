@@ -1,0 +1,7 @@
+tag,backbone,pt_MB,onnx_fp32_MB,onnx_int8_MB,fp32_top1_agree,fp32_max_logit_diff,int8_top1_agree,int8_max_logit_diff,pt_cpu_ms,onnx_fp32_cpu_ms,onnx_int8_cpu_ms,int8_pass
+convnext_tiny_lr0.0003_s42_soft_all,convnext_tiny,111.3,111.4,28.2,1.0,3e-06,1.0,0.332,107.93,199.79,378.87,True
+convnext_tiny_lr0.0003_s43_soft_all,convnext_tiny,111.3,111.4,28.2,1.0,2e-06,1.0,0.3712,106.27,186.9,373.95,True
+convnext_tiny_lr0.0003_s44_soft_all,convnext_tiny,111.3,111.4,28.2,1.0,4e-06,1.0,0.2785,92.75,158.79,371.12,True
+deit_small_lr0.0001_s42_soft_all,deit_small,86.7,86.8,22.3,1.0,2e-06,1.0,0.0945,85.58,168.79,86.59,True
+deit_small_lr0.0001_s43_soft_all,deit_small,86.7,86.8,22.3,1.0,2e-06,0.5208,0.1307,86.73,160.3,72.92,False
+deit_small_lr0.0001_s44_soft_all,deit_small,86.7,86.8,22.3,1.0,3e-06,1.0,0.1643,90.65,147.59,63.29,True

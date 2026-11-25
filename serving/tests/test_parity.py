@@ -21,7 +21,7 @@ import pytest
 from sklearn.metrics import cohen_kappa_score, f1_score
 
 from cvdl_infer import K, lac_set, temperature_scaled_probs, threshold_for, temperature_for
-from conftest import CLOUD_RUNS, LOCAL_RUNS, P4_DIR, aligned_logits, load_run
+from conftest import CLOUD_RUNS, LOCAL_RUNS, COVERAGE_CSV, aligned_logits, load_run
 
 ALL_RUNS = [
     "convnext_tiny_lr0.0003_s42_soft_all",
@@ -43,10 +43,10 @@ def _qwk(y, p):
 
 
 @pytest.mark.parametrize("tag", ALL_RUNS)
-def test_val_metrics_match_result_json(tag, manifest):
+def test_val_metrics_match_result_json(tag, labels):
     """Argmax decode of stored val logits reproduces the metrics stored in result.json."""
     run = load_run(tag)
-    y = manifest.loc[run["val_ids"], "label"].to_numpy()
+    y = labels.loc[run["val_ids"]].to_numpy()
     p = run["val_logits"].argmax(1)
     got = {
         "macro_f1": _macro_f1(y, p),
@@ -70,16 +70,16 @@ def _coverage_stats(probs, y, q):
 
 @pytest.fixture(scope="module")
 def final_coverage():
-    df = pd.read_csv(P4_DIR / "FINAL_test_coverage.csv")
+    df = pd.read_csv(COVERAGE_CSV)
     return df.set_index(["system", "target"])
 
 
 @pytest.mark.parametrize("kind,tags", [("local", LOCAL_RUNS), ("cloud", CLOUD_RUNS)])
 @pytest.mark.parametrize("target", ["80%", "90%"])
-def test_test_coverage_matches_final(kind, tags, target, cfg, manifest, final_coverage):
+def test_test_coverage_matches_final(kind, tags, target, cfg, labels, final_coverage):
     """Frozen temperature + LAC rule on stored TEST logits reproduces FINAL_test_coverage.csv."""
     logits, ids = aligned_logits(tags, "test")
-    y = manifest.loc[ids, "label"].to_numpy()
+    y = labels.loc[ids].to_numpy()
     T = temperature_for(cfg, kind)
     q = threshold_for(cfg, kind, target)
     probs = temperature_scaled_probs(logits, T)
@@ -100,10 +100,10 @@ def test_test_coverage_matches_final(kind, tags, target, cfg, manifest, final_co
 
 
 @pytest.mark.parametrize("kind,tags,want", [("local", LOCAL_RUNS, 0.488), ("cloud", CLOUD_RUNS, 0.522)])
-def test_test_macro_f1_matches_summary(kind, tags, want, cfg, manifest):
+def test_test_macro_f1_matches_summary(kind, tags, want, cfg, labels):
     """Ensemble argmax (mean of temperature-scaled softmax) reproduces the stored TEST macro-F1."""
     logits, ids = aligned_logits(tags, "test")
-    y = manifest.loc[ids, "label"].to_numpy()
+    y = labels.loc[ids].to_numpy()
     T = temperature_for(cfg, kind)
     probs = temperature_scaled_probs(logits, T)
     got = round(_macro_f1(y, probs.argmax(1)), 3)

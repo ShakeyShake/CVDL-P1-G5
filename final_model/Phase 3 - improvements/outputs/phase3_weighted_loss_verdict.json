@@ -1,8 +1,0 @@
-{
- "switch_to_unweighted": {
-  "convnext_tiny": false,
-  "deit_small": false
- },
- "decision": "keep weighted loss (frozen recipe)",
- "rule": "NorwoodScore P(better) >= 0.975 and macro-F1 not significantly worse"
-}

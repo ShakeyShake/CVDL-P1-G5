@@ -1,6 +1,0 @@
-# Runtime dependencies. Versions used for verification are recorded separately.
-Pillow>=10
-numpy>=1.26
-pandas>=2
-torch>=2.2
-ipykernel>=6

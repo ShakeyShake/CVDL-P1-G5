@@ -1,3 +1,0 @@
-system,macro-F1 gain,95% CI,P(better),NorwoodScore gain,NW 95% CI,P(NW better)
-"final LOCAL (ConvNeXt-Tiny, soft labels, seed 42)",0.09581559281299926,+0.011 to +0.175,0.9875,0.09638541416097231,+0.046 to +0.147,1.0
-"final CLOUD (ConvNeXt + DeiT ensemble, 6 models)",0.13060233678271221,+0.048 to +0.212,0.999,0.1171891339470478,+0.070 to +0.164,1.0

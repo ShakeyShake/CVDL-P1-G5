@@ -1,6 +1,0 @@
-# Scraped images are other people's photos: never commit them.
-data/
-packs/
-labels_in/
-.venv/
-__pycache__/

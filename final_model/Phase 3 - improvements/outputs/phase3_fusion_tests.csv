@@ -1,5 +1,0 @@
-comparison,exact-accuracy gain,95% CI,P(better)
-visibility rules − simple average,0.03773584905660377,-0.038 to +0.113,0.778
-visibility rules − single photo,0.048697214734950596,-0.032 to +0.135,0.8705
-simple average − single photo,0.010961365678346813,-0.064 to +0.082,0.6185
-visibility rules − best view only,0.1320754716981132,+0.019 to +0.245,0.98

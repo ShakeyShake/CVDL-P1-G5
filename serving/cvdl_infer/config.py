@@ -38,8 +38,16 @@ TARGETS = ("80%", "90%")
 
 
 def _default_config_path() -> Path:
-    """Locate the committed final_inference.json relative to the repo layout."""
+    """Locate the frozen final_inference.json.
+
+    Prefers the copy bundled into serving/ (so the service is self-contained), then falls back
+    to the final_model location when running inside the full research repo.
+    """
     here = Path(__file__).resolve()
+    # Bundled copy at the serving/ root (serving/cvdl_infer/config.py -> serving/).
+    bundled = here.parents[1] / "final_inference.json"
+    if bundled.exists():
+        return bundled
     for base in here.parents:
         candidate = base / "final_model" / "Phase 3 - improvements" / "outputs" / "final_inference.json"
         if candidate.exists():

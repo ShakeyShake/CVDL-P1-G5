@@ -1,10 +1,9 @@
 """Shared fixtures and data loading for the parity tests.
 
-The tests reproduce stored run outputs, so they need the committed run folders, the frozen
-``final_inference.json``, the split manifest and the Phase 4 result tables. By default they
-resolve these from the repository that contains this test file. Set the ``CVDL_DATA``
-environment variable to point at an alternative root (used when running inside a sandbox where
-only a copy of those files is available).
+The tests are self-contained: they read a small bundled fixture set under tests/fixtures/
+(the six runs' stored logits and metrics, the Phase 4 coverage/summary tables and a tiny
+image_id to label map). Set the ``CVDL_DATA`` environment variable to point at the full
+research repo root instead, if you want to run the tests against the originals.
 """
 from __future__ import annotations
 
@@ -16,8 +15,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from cvdl_infer import STAGE_TO_INDEX
-
 LOCAL_RUNS = ["convnext_tiny_lr0.0003_s42_soft_all"]
 CLOUD_RUNS = [
     "convnext_tiny_lr0.0003_s42_soft_all",
@@ -28,40 +25,50 @@ CLOUD_RUNS = [
     "deit_small_lr0.0001_s44_soft_all",
 ]
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
-def _data_root() -> Path:
+
+def _paths():
+    """Resolve fixture paths, honouring CVDL_DATA (full repo) over the bundled fixtures."""
     env = os.environ.get("CVDL_DATA")
     if env:
-        return Path(env)
-    here = Path(__file__).resolve()
-    for base in here.parents:
-        if (base / "final_model").is_dir() and (base / "preprocessing").is_dir():
-            return base
-    raise FileNotFoundError("Could not locate repo root; set CVDL_DATA.")
+        root = Path(env)
+        return {
+            "runs": root / "final_model" / "Phase 3 - improvements" / "outputs" / "runs",
+            "coverage": root / "final_model" / "Phase 4 - final evaluation" / "outputs" / "FINAL_test_coverage.csv",
+            "labels_from_manifest": root / "preprocessing" / "manifests" / "split_manifest.csv",
+        }
+    return {
+        "runs": FIXTURES / "runs",
+        "coverage": FIXTURES / "FINAL_test_coverage.csv",
+        "labels_csv": FIXTURES / "labels.csv",
+    }
 
 
-ROOT = _data_root()
-RUNS_DIR = ROOT / "final_model" / "Phase 3 - improvements" / "outputs" / "runs"
-P4_DIR = ROOT / "final_model" / "Phase 4 - final evaluation" / "outputs"
-CONFIG_PATH = ROOT / "final_model" / "Phase 3 - improvements" / "outputs" / "final_inference.json"
-MANIFEST_PATH = ROOT / "preprocessing" / "manifests" / "split_manifest.csv"
+PATHS = _paths()
+RUNS_DIR = PATHS["runs"]
+COVERAGE_CSV = PATHS["coverage"]
 
 
 @pytest.fixture(scope="session")
 def cfg() -> dict:
     from cvdl_infer import load_config
-    return load_config(CONFIG_PATH)
+    return load_config()  # uses the bundled serving/final_inference.json
 
 
 @pytest.fixture(scope="session")
-def manifest() -> pd.DataFrame:
-    m = pd.read_csv(MANIFEST_PATH)
+def labels() -> pd.Series:
+    """image_id -> integer label, from the bundled labels.csv or the full manifest."""
+    from cvdl_infer import STAGE_TO_INDEX
+    if "labels_csv" in PATHS:
+        df = pd.read_csv(PATHS["labels_csv"])
+        return df.set_index("image_id")["label"]
+    m = pd.read_csv(PATHS["labels_from_manifest"])
     m["label"] = m["accepted_stage"].astype(str).map(STAGE_TO_INDEX).astype(int)
-    return m.set_index("image_id")
+    return m.set_index("image_id")["label"]
 
 
 def load_run(tag: str) -> dict:
-    """Load one run's stored logits, ids and val metrics."""
     z = np.load(RUNS_DIR / tag / "logits.npz", allow_pickle=True)
     result = json.loads((RUNS_DIR / tag / "result.json").read_text())
     return {
@@ -75,16 +82,11 @@ def load_run(tag: str) -> dict:
 
 
 def aligned_logits(tags: list[str], split: str) -> tuple[list[np.ndarray], list[str]]:
-    """Return per-model logits for the given tags aligned to a common id order, plus ids.
-
-    The six cloud runs must be averaged photo-by-photo, so each run is reindexed to the id
-    order of the first run before stacking.
-    """
+    """Per-model logits for the given tags aligned to a common id order, plus the ids."""
     runs = [load_run(t) for t in tags]
     ref_ids = runs[0][f"{split}_ids"]
     out = []
     for r in runs:
         pos = {img: i for i, img in enumerate(r[f"{split}_ids"])}
-        order = [pos[i] for i in ref_ids]
-        out.append(r[f"{split}_logits"][order])
+        out.append(r[f"{split}_logits"][[pos[i] for i in ref_ids]])
     return out, ref_ids

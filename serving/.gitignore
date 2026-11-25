@@ -1,0 +1,9 @@
+# Local test env
+.venv/
+__pycache__/
+*.pyc
+
+# Model weights and exported models stay out of Git (hosted on Hugging Face).
+_weights/
+*.pt
+*.onnx

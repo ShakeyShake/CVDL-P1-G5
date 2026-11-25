@@ -1,75 +1,62 @@
-# CVDL-P1-G5: Norwood stage classification
+# CVDL-P1-G5: Norwood stage self-check
 
-AAI3001 Computer Vision and Deep Learning group project (SIT). The system classifies a single scalp or head photograph into a Hamilton-Norwood male-pattern hair-loss stage and serves that model through a web app. It is a self-check and screening aid, not a clinical diagnosis.
+AAI3001 Computer Vision and Deep Learning group project (SIT). A web app that classifies a
+single scalp or head photograph into a Hamilton-Norwood male-pattern hair-loss stage. It is a
+self-check and screening aid, not a clinical diagnosis.
 
-## Repository layout
+This `main` branch holds the **deployable web app** (the model served behind a frontend). The
+research that produced the model lives on separate branches, one per workstream (see below).
+The app is self-contained: it needs nothing from the other branches to run.
+
+## This branch (`main`): the web app
 
 ```text
-preprocessing/   Shared preprocessing package: public interface preprocessing.py, runtime/, configs/,
-                 manifests/ and orientation assets. The frozen dataset split and image-hash verification live here.
-training/        Exploratory and baseline notebooks: architecture/baseline comparison, a ResNet-18 + CORN
-                 ordinal baseline, and a ResNet-18 improvement study.
-final_model/     Model selection, improvement and final evaluation (Phases 1-4), the shared cvdl_lib.py,
-                 the frozen final_inference.json, and the full report.
-scraper/         M4 web-image scraper, labelling tool, combined-dataset builder and review gallery.
-serving/         (coming) Inference service, model export and Dockerfile.
-web/             (coming) Frontend.
+serving/   Inference service: FastAPI + onnxruntime, the exact-ported inference core
+           (temperature, LAC range rule, multi-photo fusion, derived answers), the frozen
+           final_inference.json and self-contained parity tests. Model weights are pulled from
+           Hugging Face, never committed.
+web/       Frontend (Next.js + Tailwind), deployed on Vercel. [in progress]
 ```
 
-## Result
+The deployed model is an **ONNX export** of the final runs (an optimised model), served with
+onnxruntime so the container carries no PyTorch. Both a local (single ConvNeXt) and a cloud
+(six-model ConvNeXt + DeiT ensemble) configuration are supported.
 
-On the sealed TEST set (210 real photos, opened once on 2026-11-21 after all settings were frozen):
+## Research workstreams (other branches)
 
-| System | macro-F1 (95% CI) | NorwoodScore | Exact | Within one stage | QWK |
-| --- | --- | --- | --- | --- | --- |
-| Cloud: ConvNeXt-Tiny + DeiT-Small ensemble (6 models) | 0.522 (0.446-0.589) | 0.732 | 55.2% | 89.5% | 0.847 |
-| Local: ConvNeXt-Tiny, single model | 0.488 (0.413-0.555) | 0.711 | 52.4% | 91.0% | 0.852 |
-| Baseline: ResNet-18 recipe, same pipeline | 0.390 (0.320-0.454) | 0.614 | 43.3% | 76.2% | 0.724 |
+Each part is independent and lives on its own branch. None imports code from another.
 
-Coarse questions are the most reliable: mild / moderate / advanced 83% correct (kappa 0.75); advanced (stage 5-7)
-or not 91%; crown involved (3 vertex and above) or not 89-91%. Exact-stage accuracy is bounded by label quality:
-two labels on the same picture agree only 48% of the time, consistent with published reliability studies of the
-Norwood scale.
+| Workstream | Branch | Contents |
+|---|---|---|
+| Shared preprocessing package | `preprocessing-handover` | EXIF/RGB/fit-pad pipeline, frozen split manifest, image-hash verification |
+| Architecture and baseline comparison | `belle`, `wynn` | baseline comparison notebook; ResNet-18 + CORN ordinal baseline |
+| Final model (selection, improvement, evaluation) | `shi-qi-final-model` | Phases 1-4, `cvdl_lib.py`, the full report and the frozen `final_inference.json` |
+| Data scraper and labelling | `shi-qi-final-model` (`scraper/`) | web-image collection, de-duplication, filtering, review gallery |
 
-Full methods, results, limitations and references are in `final_model/REPORT.pdf` (source `final_model/REPORT.md`);
-the step-by-step working log is in `final_model/docs/FINDINGS_LOG.md`.
+To inspect a part: `git checkout <branch>`. (Branches can be renamed to purely functional names
+if the team prefers.)
 
-## Classes
+## Result (from the final-model evaluation)
 
-Eight stages in fixed order: `1, 2, 3, 3 vertex, 4, 5, 6, 7`. The index order is defined in
-`preprocessing/preprocessing.py` (`STAGE_LABELS` / `STAGE_TO_INDEX`) and must not be reordered or renamed
-(`3 vertex`, not `3V`).
+Sealed TEST set, 210 real photos, opened once on 2026-11-21:
 
-## Shared preprocessing
+| System | macro-F1 | Within one stage |
+|---|---:|---:|
+| Cloud: ConvNeXt-Tiny + DeiT-Small ensemble (6 models) | 0.522 | 89.5% |
+| Local: ConvNeXt-Tiny, single model | 0.488 | 91.0% |
 
-All models consume the same pipeline through `preprocessing/preprocessing.py` (see `preprocessing/README.md`).
-It verifies the frozen split manifest and per-image hashes, applies EXIF orientation, converts to RGB, optionally
-augments TRAIN images, and fits and pads to 512 x 512. Model-specific steps (resize to 224, ToTensor, ImageNet
-normalisation) belong to each model.
+Coarse answers are the most reliable: mild / moderate / advanced 83% correct; advanced or not
+91%; crown involved or not 89-91%. Exact-stage accuracy is bounded by label quality (two labels
+on the same photo agree only 48% of the time). Full methods and limitations are in the report on
+the `shi-qi-final-model` branch (`final_model/REPORT.pdf`).
 
-Two files in this package are SHA-256 verified with Windows CRLF line endings (`manifests/split_manifest.csv` and
-the orientation `reference_provenance.json`) and are pinned with `-text` in `.gitattributes`. Do not convert them to
-LF; it breaks the manifest and reference-provenance hash checks at load time.
+## Running the app locally
 
-## Data and privacy
+See `serving/README.md` for the inference service and `web/README.md` for the frontend. In
+short: the service loads the ONNX model(s) and exposes `POST /predict` and `GET /health`; the
+frontend talks to it. The local configuration runs with Wi-Fi off.
 
-No dataset photographs, image caches or model weights are committed (see `final_model/.gitignore`,
-`scraper/.gitignore` and `preprocessing/.gitignore`). Model weights (45-110 MB each) are shared separately, never in
-Git. Figures that displayed dataset photographs were removed from committed notebook outputs; re-running a cell
-regenerates them locally.
+## Reproducing the research
 
-## Reproducing
-
-1. Install PyTorch (with CUDA for training) and the per-area requirements (`final_model/requirements.txt`,
-   `preprocessing/requirements.txt`; Python 3.13).
-2. Place the team data where each area's README expects it (not committed).
-3. Preprocessing: see `preprocessing/README.md`. Model work: run the `final_model/` notebooks 01 to 12 in order;
-   every run resumes if interrupted. The local model is the ConvNeXt-Tiny `*_soft_all` run; the cloud model is the
-   six `*_soft_all` runs listed in `final_model/Phase 3 - improvements/outputs/final_inference.json`.
-
-## Intended use and limitations
-
-Self-check or screening aid only, not a medical diagnosis. It detects male-pattern loss; patchy loss, loss from
-tight hairstyles and female-pattern loss need a doctor. Labels are not clinician-verified, validation scores are
-optimistic, rare classes are small (12 TEST photos of 3 vertex), and TEST photos share sources with training, so
-real-world performance may be lower. Details and future work are in the report.
+Each branch documents its own setup. The model weights (not in Git) are shared separately and
+hosted on Hugging Face for the app; the dataset photographs are not distributed.

@@ -1,0 +1,9 @@
+# Serving runtime (FastAPI + onnxruntime). Deliberately no torch: the service runs the ONNX
+# models through onnxruntime, which keeps the container small and the cold start fast.
+onnxruntime
+numpy
+pillow
+fastapi
+uvicorn[standard]
+python-multipart
+huggingface_hub
