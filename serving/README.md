@@ -49,3 +49,45 @@ The tests are self-contained: they read a small bundled fixture set under `tests
 (the six runs' stored logits and metrics, the Phase 4 coverage/summary tables and an image_id to
 label map), so no other branch is needed. Set `CVDL_DATA` to the full research repo root to run
 them against the originals instead. Current status: 23 passed.
+
+## Inference service (`app/`)
+
+FastAPI service that runs the ONNX model set through onnxruntime (no PyTorch) and applies the
+inference core.
+
+- `GET /health` : liveness plus which model set is loaded.
+- `POST /predict` : multipart form with one or more `images`, a `views` label per image
+  (`FRONT`/`TOP`/`LEFT`/`RIGHT`/`BACK`), optional `rotations` (0/90/180/270) per image, and an
+  optional `target` (`80%` default, `90%`). Returns the group, crown flag, calibrated stage
+  range, most likely stage with confidence, per-stage probabilities, the gauge position and a
+  per-photo breakdown. Several photos of one person are fused with the visibility rules. Uploads
+  are processed in memory and never written to disk.
+
+Mode is set by `CVDL_MODE`: `local` (single ConvNeXt) or `cloud` (six-model ensemble). The ONNX
+models load from `CVDL_ONNX_DIR`, or are downloaded from Hugging Face (`CVDL_HF_REPO`) at startup
+if absent.
+
+### Run locally
+
+```bash
+cd serving
+pip install -r requirements-serve.txt
+# get the ONNX models: either export them (needs requirements-export.txt and the .pt in _weights/)
+PYTHONPATH=. python3 export/export_onnx.py
+# then run the API (local mode = single model, works offline)
+CVDL_MODE=local CVDL_ONNX_DIR=export/onnx PYTHONPATH=. uvicorn app.main:app --port 8080
+```
+
+The frontend points at this API. For the offline demo, run both the API and the frontend on the
+laptop with Wi-Fi off.
+
+### Docker / cloud
+
+```bash
+docker build -t norwood-api serving/
+docker run -p 8080:8080 -e CVDL_MODE=cloud -e CVDL_HF_REPO=<user>/<repo> norwood-api
+```
+
+The image carries no PyTorch; the model set is fetched from Hugging Face at startup. For Cloud
+Run, deploy this image and set `CVDL_MODE`, `CVDL_HF_REPO` and `CVDL_ALLOW_ORIGINS`.
+

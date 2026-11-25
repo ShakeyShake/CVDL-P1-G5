@@ -1,0 +1,9 @@
+_weights/
+.venv/
+__pycache__/
+*.pyc
+tests/
+export/
+*.md
+.gitignore
+.gitattributes
