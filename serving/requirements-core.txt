@@ -1,0 +1,8 @@
+# Inference core (cvdl_infer) and its parity tests. Pure post-processing, no model runtime.
+# The model runtime (torch/timm for PyTorch, onnxruntime for export) and the web service
+# (fastapi, uvicorn) are added in later Phase 2 steps.
+numpy==2.5.4
+# Test-only dependencies (reproduce stored metrics and coverage tables):
+pandas==3.1.1
+scikit-learn==1.9.1
+pytest==8.4.2
